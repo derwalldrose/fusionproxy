@@ -29,18 +29,18 @@ https://<你的域名>{token_prefix}{protocol}/{host}/{path}
 
 需要 Node.js 22+。可以用 Cloudflare 的新 CLI `cf`，也可以继续用 Wrangler，两套配置都在仓库里。
 
-用 `cf`（配置在 `cloudflare.config.ts`，自定义域名由环境变量 `FP_DOMAIN` 指定）：
+用 `cf`（配置在 `cloudflare.config.ts`）：
 
 ```bash
 npm ci
 npm install --global cf
 cf auth login                          # 远程机器加 --no-browser
 echo '{"token_prefix":"/your-token/"}' > /tmp/secrets.json   # 可加 "PASSWORD"
-npm run build && FP_DOMAIN=proxy.example.com cf deploy --secrets-file /tmp/secrets.json
+npm run build && cf deploy --secrets-file /tmp/secrets.json
 rm /tmp/secrets.json
 ```
 
-`cf deploy` 用 Vite 打包，入口是 `npm run build` 生成的 `worker.js`，所以要先 build。`cloudflare.config.ts` 声明了 `token_prefix` 这个 secret，每次部署都要带 `--secrets-file`。
+`cf deploy` 用 Vite 打包，入口是 `npm run build` 生成的 `worker.js`，所以要先 build。自定义域名在 Dashboard 里绑定（**Settings → Domains & Routes**），可以绑多个；不设 `FP_DOMAIN` 时 `cf deploy` 不动已绑定的域名。设了 `FP_DOMAIN=proxy.example.com`，部署后绑定的域名就只剩这一个，其他的会被解绑。`cloudflare.config.ts` 声明了 `token_prefix` 这个 secret，每次部署都要带 `--secrets-file`。
 
 用 Wrangler（配置在 `wrangler.jsonc`）：
 
