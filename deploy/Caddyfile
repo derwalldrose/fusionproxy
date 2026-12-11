@@ -1,0 +1,6 @@
+# /etc/caddy/Caddyfile: replace proxy.example.com with your domain.
+# Caddy obtains the HTTPS certificate itself and forwards WebSocket upgrades.
+proxy.example.com {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:8787
+}

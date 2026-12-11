@@ -1,0 +1,32 @@
+{
+  "name": "fusionproxy",
+  "version": "0.1.0",
+  "description": "Web proxy for Cloudflare Workers: SiteProxy rewriting + Relay cookie jar and access gate",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@9.2.0",
+  "license": "AGPL-3.0-or-later",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "check": "npm test && node --check worker.js && wrangler deploy --dry-run --outdir .wrangler/dry-run",
+    "dev": "npm run build && wrangler dev --ip 127.0.0.1 --port 8787",
+    "compat": "node test/compat/run.mjs",
+    "deploy": "wrangler deploy",
+    "cf-typegen": "cf workers types"
+  },
+  "dependencies": {
+    "hono": "4.13.19"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "cf": "^1.1.0",
+    "esbuild": "0.28.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.0.0",
+    "wrangler": "4.171.0"
+  }
+}

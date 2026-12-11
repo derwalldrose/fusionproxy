@@ -1,0 +1,20 @@
+[Unit]
+Description=FusionProxy (workerd)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=fusionproxy
+Group=fusionproxy
+WorkingDirectory=/opt/fusionproxy
+EnvironmentFile=/etc/fusionproxy.env
+ExecStart=/opt/fusionproxy/node_modules/.bin/workerd serve deploy/workerd.capnp
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
